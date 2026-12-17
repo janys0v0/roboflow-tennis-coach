@@ -1,0 +1,35 @@
+{
+  "_note": "Curated drill bank (MVP): 4 faults x 2 drills. Cues are written in our own words; links point to public pages (no copied content). The LLM may only pick from this bank.",
+  "late_contact": {
+    "label": "Late contact (ball beside the body)",
+    "cue": "Meet the ball out in front of your front hip, not beside you.",
+    "drills": [
+      {"name": "Short-backswing contact-point feeds", "how": "Coach feeds easy balls; you start with the racket already near the contact point and hit with a short swing, then lengthen it while keeping contact in front.", "url": "https://www.sportplan.net/drills/Tennis/Forehand-Drills/Consider-point-of-contact-tenc00039.jsp"},
+      {"name": "Strike-zone check", "how": "Shadow 10 forehands and freeze at contact: the strings should be ahead of your front hip, at roughly hip height.", "url": "https://us.humankinetics.com/blogs/excerpt/points-of-contact-and-strike-zones"}
+    ]
+  },
+  "straight_legs": {
+    "label": "Legs too straight at contact",
+    "cue": "Sit into the outside leg as the ball arrives, then push up through the shot.",
+    "drills": [
+      {"name": "Shadow forehands with leg load", "how": "Move to cones and shadow open- and closed-stance forehands, loading the correct leg before each swing.", "url": "https://www.sportplan.net/drills/Tennis/Movement/Imitate-Forehand-With-Legs-Load-imitateforehandwithlegsload.jsp"},
+      {"name": "Hit from the back leg", "how": "Coach feeds deep; you load your weight onto the bent back leg and stay balanced through contact.", "url": "https://www.sportplan.net/drills/Tennis/Forehand-Drills/Play-from-back-leg-camtennis187.jsp"}
+    ]
+  },
+  "contact_height": {
+    "label": "Contact outside the hip-to-shoulder zone",
+    "cue": "Move your feet so the ball meets the strings between your waist and chest.",
+    "drills": [
+      {"name": "Strike-zone feeds", "how": "Coach feeds to different heights; you adjust your distance and stance so contact lands in the mid-level zone.", "url": "https://us.humankinetics.com/blogs/excerpt/points-of-contact-and-strike-zones"},
+      {"name": "Neutral-stance contact drill", "how": "Rally from a neutral stance and focus on clean contact at a comfortable height.", "url": "https://www.imgacademy.com/sport-camps/3-tennis-forehand-drills-hit-better-forehand"}
+    ]
+  },
+  "arm_only": {
+    "label": "Slow, arm-only swing",
+    "cue": "Turn your hips and chest first, and let the arm get pulled through.",
+    "drills": [
+      {"name": "Slow-motion shadow swing", "how": "Swing without a ball at very low speed, starting the motion with hips and torso so the arm follows.", "url": "https://metacast.app/podcast/essential-tennis-podcast---instruction-lessons/MQcbWtgN/why-your-forehand-feels-weak---essential-tennis-podcast-400/0x8fB0Wo"},
+      {"name": "Legs-and-core power progression", "how": "Ball-machine or partner feeds; build speed from the legs and core rather than the arm.", "url": "https://www.on.com/en-us/stories/tennis-forehand"}
+    ]
+  }
+}

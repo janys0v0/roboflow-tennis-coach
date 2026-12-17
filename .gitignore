@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.DS_Store
+.env
+*.mov
+*.MOV
+video/node_modules/
+video/public/
+video/takes/
+video/out/
+video/.whisper/
+# session data and outputs stay local (player footage and sensor data)
+data/*
+!data/README.md
+results/*
+!results/README.md

@@ -1,0 +1,377 @@
+{
+  "version": "1.0",
+  "inputs": [
+    {
+      "type": "WorkflowImage",
+      "name": "image"
+    }
+  ],
+  "steps": [
+    {
+      "type": "roboflow_core/roboflow_keypoint_detection_model@v3",
+      "name": "body_pose",
+      "images": "$inputs.image",
+      "model_id": "yolo26n-pose-640"
+    },
+    {
+      "type": "roboflow_core/trackers_bytetrack@v1",
+      "name": "player_tracker",
+      "image": "$inputs.image",
+      "detections": "$steps.body_pose.predictions",
+      "track_activation_threshold": 0.4,
+      "high_conf_det_threshold": 0.4
+    },
+    {
+      "type": "roboflow_core/roboflow_object_detection_model@v3",
+      "name": "racket_detection",
+      "images": "$inputs.image",
+      "model_id": "rfdetr-nano",
+      "class_filter": [
+        "tennis racket"
+      ]
+    },
+    {
+      "type": "roboflow_core/trackers_bytetrack@v1",
+      "name": "racket_tracker",
+      "image": "$inputs.image",
+      "detections": "$steps.racket_detection.predictions",
+      "track_activation_threshold": 0.4,
+      "high_conf_det_threshold": 0.4
+    },
+    {
+      "type": "roboflow_core/keypoint_visualization@v1",
+      "name": "draw_joints",
+      "image": "$steps.draw_skeleton.image",
+      "predictions": "$steps.player_tracker.tracked_detections",
+      "annotator_type": "vertex",
+      "radius": 4,
+      "copy_image": false
+    },
+    {
+      "type": "roboflow_core/bounding_box_visualization@v1",
+      "name": "draw_racket",
+      "image": "$steps.joint_trails.image",
+      "predictions": "$steps.racket_tracker.tracked_detections",
+      "copy_image": false
+    },
+    {
+      "type": "roboflow_core/label_visualization@v2",
+      "name": "label_racket",
+      "image": "$steps.draw_racket.image",
+      "predictions": "$steps.racket_tracker.tracked_detections",
+      "copy_image": false,
+      "text": "Class and Confidence",
+      "text_size_mode": "Automatic"
+    },
+    {
+      "type": "roboflow_core/buffer@v1",
+      "name": "pose_history",
+      "data": "$steps.player_tracker.tracked_detections",
+      "length": 20,
+      "pad": false
+    },
+    {
+      "type": "Joint_Trails",
+      "name": "joint_trails",
+      "image": "$steps.draw_joints.image",
+      "history": "$steps.pose_history.output"
+    },
+    {
+      "type": "Forehand_Arm_Features",
+      "name": "arm_motion_features",
+      "samples": "$steps.joint_trails.joint_samples"
+    },
+    {
+      "type": "roboflow_core/keypoint_visualization@v1",
+      "name": "draw_skeleton",
+      "image": "$inputs.image",
+      "predictions": "$steps.player_tracker.tracked_detections",
+      "annotator_type": "edge",
+      "color": "#00E5FF",
+      "thickness": 3,
+      "edges": [
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          17
+        ]
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "type": "JsonField",
+      "name": "output_image",
+      "selector": "$steps.label_racket.image"
+    },
+    {
+      "type": "JsonField",
+      "name": "body_pose",
+      "selector": "$steps.body_pose.predictions"
+    },
+    {
+      "type": "JsonField",
+      "name": "tracked_body_pose",
+      "selector": "$steps.player_tracker.tracked_detections"
+    },
+    {
+      "type": "JsonField",
+      "name": "racket_predictions",
+      "selector": "$steps.racket_detection.predictions"
+    },
+    {
+      "type": "JsonField",
+      "name": "tracked_rackets",
+      "selector": "$steps.racket_tracker.tracked_detections"
+    },
+    {
+      "type": "JsonField",
+      "name": "recent_joint_samples",
+      "selector": "$steps.joint_trails.joint_samples"
+    },
+    {
+      "type": "JsonField",
+      "name": "arm_motion_features",
+      "selector": "$steps.arm_motion_features.features"
+    },
+    {
+      "type": "JsonField",
+      "name": "right_forehand_arm_features",
+      "selector": "$steps.arm_motion_features.right_arm_features"
+    }
+  ],
+  "metadata": {
+    "ui": {
+      "nodes": {
+        "$inputs": {
+          "x": 165,
+          "y": 0
+        },
+        "$steps.body_pose": {
+          "x": 0,
+          "y": 236
+        },
+        "$steps.player_tracker": {
+          "x": 0,
+          "y": 385
+        },
+        "$steps.racket_detection": {
+          "x": 330,
+          "y": 236
+        },
+        "$steps.racket_tracker": {
+          "x": 330,
+          "y": 385
+        },
+        "$steps.draw_joints": {
+          "x": 3.416950144343474,
+          "y": 513.471182804074
+        },
+        "$steps.draw_racket": {
+          "x": 165,
+          "y": 667
+        },
+        "$steps.label_racket": {
+          "x": 165,
+          "y": 808
+        },
+        "$outputs": {
+          "x": 165,
+          "y": 949
+        }
+      },
+      "edges": [
+        {
+          "source": "$inputs",
+          "target": "$steps.body_pose",
+          "inputProperty": "images",
+          "sourceSelector": "image"
+        },
+        {
+          "source": "$steps.body_pose",
+          "target": "$steps.player_tracker",
+          "inputProperty": "detections",
+          "sourceSelector": "predictions"
+        },
+        {
+          "source": "$inputs",
+          "target": "$steps.racket_detection",
+          "inputProperty": "images",
+          "sourceSelector": "image"
+        },
+        {
+          "source": "$steps.racket_detection",
+          "target": "$steps.racket_tracker",
+          "inputProperty": "detections",
+          "sourceSelector": "predictions"
+        },
+        {
+          "source": "$steps.player_tracker",
+          "target": "$steps.draw_joints",
+          "inputProperty": "predictions",
+          "sourceSelector": "tracked_detections"
+        },
+        {
+          "source": "$steps.draw_joints",
+          "target": "$steps.draw_racket",
+          "inputProperty": "image",
+          "sourceSelector": "image"
+        },
+        {
+          "source": "$steps.draw_racket",
+          "target": "$steps.label_racket",
+          "inputProperty": "image",
+          "sourceSelector": "image"
+        },
+        {
+          "source": "$steps.label_racket",
+          "target": "$outputs",
+          "sourceSelector": "image"
+        },
+        {
+          "source": "$steps.racket_tracker",
+          "target": "$steps.draw_racket",
+          "inputProperty": "predictions",
+          "sourceSelector": "tracked_detections"
+        }
+      ],
+      "groups": []
+    }
+  },
+  "dynamic_blocks_definitions": [
+    {
+      "type": "DynamicBlockDefinition",
+      "manifest": {
+        "type": "ManifestDescription",
+        "block_type": "Joint_Trails",
+        "description": "Draw recent confidence-filtered arm joint trails for each tracked player and output recent joint samples.",
+        "inputs": {
+          "image": {
+            "type": "DynamicInputDefinition",
+            "selector_types": [
+              "step_output_image"
+            ],
+            "selector_data_kind": {
+              "step_output_image": [
+                "image"
+              ]
+            }
+          },
+          "history": {
+            "type": "DynamicInputDefinition",
+            "selector_types": [
+              "step_output"
+            ],
+            "selector_data_kind": {
+              "step_output": [
+                "list_of_values"
+              ]
+            }
+          }
+        },
+        "outputs": {
+          "image": {
+            "type": "DynamicOutputDefinition",
+            "kind": [
+              "image"
+            ]
+          },
+          "joint_samples": {
+            "type": "DynamicOutputDefinition",
+            "kind": [
+              "list_of_values"
+            ]
+          }
+        }
+      },
+      "code": {
+        "type": "PythonCode",
+        "run_function_code": "def run(self, image, history):\n    arr = image.numpy_image.copy()\n    samples = []\n    colors = {'left_shoulder': (255,180,20), 'left_elbow': (255,180,20), 'left_wrist': (255,180,20), 'right_shoulder': (30,180,255), 'right_elbow': (30,180,255), 'right_wrist': (30,180,255)}\n    if not isinstance(history, (list, tuple)):\n        history = []\n    prior = {}\n    height, width = arr.shape[:2]\n    for age, detections in enumerate(history):\n        if not isinstance(detections, sv.Detections):\n            prior = {}\n            continue\n        ids = detections.tracker_id\n        xy = detections.data.get('keypoints_xy')\n        conf = detections.data.get('keypoints_confidence')\n        names = detections.data.get('keypoints_class_name')\n        if ids is None or xy is None or conf is None or names is None:\n            prior = {}\n            continue\n        names = np.asarray(names, dtype=object)\n        current = {}\n        for i in range(len(detections)):\n            if i >= len(ids) or i >= len(xy) or i >= len(conf):\n                continue\n            tid = int(ids[i])\n            if tid < 0:\n                continue\n            if names.ndim == 1:\n                person_names = names\n            elif names.ndim >= 2 and i < len(names):\n                person_names = names[i]\n            else:\n                continue\n            for j in range(min(len(xy[i]), len(conf[i]), len(person_names))):\n                name = str(person_names[j]).lower().replace(' ', '_').replace('-', '_')\n                if name not in colors:\n                    continue\n                score = float(conf[i][j])\n                point = xy[i][j]\n                if not np.isfinite(score) or score < 0.5 or len(point) < 2 or not np.isfinite(point[:2]).all():\n                    continue\n                x, y = int(round(float(point[0]))), int(round(float(point[1])))\n                if not (0 <= x < width and 0 <= y < height):\n                    continue\n                key = (tid, name)\n                current[key] = (x, y)\n                samples.append({'frames_ago': age, 'tracker_id': tid, 'joint': name, 'x': x, 'y': y, 'confidence': score})\n                if key in prior:\n                    cv2.line(arr, prior[key], (x, y), colors[name], 2, cv2.LINE_AA)\n        prior = current\n    return {'image': WorkflowImageData.copy_and_replace(origin_image_data=image, numpy_image=arr), 'joint_samples': samples}",
+        "imports": []
+      }
+    },
+    {
+      "type": "DynamicBlockDefinition",
+      "manifest": {
+        "type": "ManifestDescription",
+        "block_type": "Forehand_Arm_Features",
+        "description": "Compute confidence-filtered per-frame 2D arm features for each tracked player without classifying swing quality.",
+        "inputs": {
+          "samples": {
+            "type": "DynamicInputDefinition",
+            "selector_types": [
+              "step_output"
+            ],
+            "selector_data_kind": {
+              "step_output": [
+                "list_of_values"
+              ]
+            }
+          }
+        },
+        "outputs": {
+          "features": {
+            "type": "DynamicOutputDefinition",
+            "kind": [
+              "list_of_values"
+            ]
+          },
+          "right_arm_features": {
+            "type": "DynamicOutputDefinition",
+            "kind": [
+              "list_of_values"
+            ]
+          }
+        }
+      },
+      "code": {
+        "type": "PythonCode",
+        "run_function_code": "def run(self, samples):\n    players = {}\n    if not isinstance(samples, (list, tuple)):\n        return {'features': [], 'right_arm_features': []}\n    for s in samples:\n        if not isinstance(s, dict) or s.get('frames_ago') != 0:\n            continue\n        tid, name = s.get('tracker_id'), s.get('joint')\n        if tid is None or not isinstance(name, str):\n            continue\n        x, y, c = s.get('x'), s.get('y'), s.get('confidence')\n        if x is None or y is None or c is None:\n            continue\n        players.setdefault(int(tid), {})[name] = (float(x), float(y), float(c))\n    output = []\n    right_output = []\n    for tid, joints in players.items():\n        result = {'tracker_id': tid, 'coordinate_system': 'image_pixels_x_right_y_down', 'left': {}, 'right': {}}\n        for side in ('left', 'right'):\n            sh = joints.get(side + '_shoulder')\n            el = joints.get(side + '_elbow')\n            wr = joints.get(side + '_wrist')\n            arm = {'elbow_angle_degrees_2d': None, 'wrist_relative_to_shoulder_pixels': None, 'minimum_joint_confidence': None}\n            if sh is not None and wr is not None:\n                arm['wrist_relative_to_shoulder_pixels'] = {'dx': wr[0] - sh[0], 'dy': wr[1] - sh[1]}\n            if sh is not None and el is not None and wr is not None:\n                a = np.array([sh[0] - el[0], sh[1] - el[1]], dtype=float)\n                b = np.array([wr[0] - el[0], wr[1] - el[1]], dtype=float)\n                denom = float(np.linalg.norm(a) * np.linalg.norm(b))\n                if denom > 1e-6:\n                    arm['elbow_angle_degrees_2d'] = float(np.degrees(np.arccos(np.clip(np.dot(a, b) / denom, -1.0, 1.0))))\n                arm['minimum_joint_confidence'] = min(sh[2], el[2], wr[2])\n            result[side] = arm\n        output.append(result)\n        right_output.append({'tracker_id': tid, 'arm': 'right', 'coordinate_system': 'image_pixels_x_right_y_down', 'elbow_angle_degrees_2d': result['right']['elbow_angle_degrees_2d'], 'wrist_relative_to_shoulder_pixels': result['right']['wrist_relative_to_shoulder_pixels'], 'minimum_joint_confidence': result['right']['minimum_joint_confidence']})\n    return {'features': output, 'right_arm_features': right_output}",
+        "imports": []
+      }
+    }
+  ]
+}

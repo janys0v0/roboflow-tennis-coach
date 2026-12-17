@@ -1,0 +1,8 @@
+{
+ "_why": "MVP thresholds. Knee: coaching norm of a visible bend at contact. Height: waist-to-chest strike zone with margin. Contact point and arm speed: relative to this player's own swings (2D camera proxy; true 3D contact point is roadmap).",
+ "contact_front_min": -0.6,
+ "knee_angle_max": 160,
+ "height_min": 0.15,
+ "height_max": 0.95,
+ "arm_speed_min": 800
+}
