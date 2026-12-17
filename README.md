@@ -2,7 +2,7 @@
 
 An assistant coach for every court. One phone on a tripod films practice, and an Apple Watch marks the instant of each ball strike. A Roboflow Workflow finds the player's pose and racket in only the frames around each strike. Local code then turns those frames into four technique checks per swing, a fault tag, and a drill from a curated bank. A coach reviews all of it in one HTML page.
 
-It was built and tested on one real practice: 51 forehands by the author, recorded on 10/28/2025. The video, sensor data and pipeline outputs from that session are kept out of this repo for privacy. The code, the Workflow definition and the results below are all here; the explainer video shows the outputs.
+It was built and tested on one real practice: 51 forehands by the author, recorded on 10/28/2025. The video, sensor data and pipeline outputs from that session are kept out of this repo for privacy. The code, the Workflow definition and the results below are all here; the presentation video walks through the outputs.
 
 ## How it fits together
 
@@ -27,7 +27,6 @@ flowchart LR
 | [`data/`](data/) | Where your session input goes (format in its README; not committed) |
 | [`results/`](results/) | Where the pipeline writes its outputs (not committed) |
 | [`templates/`](templates/) | The coach-view page; `view.py` injects the data into it |
-| [`video/`](video/) | Source for the 5-min explainer video (Remotion + Whisper edit tools) |
 | [`tools/`](tools/) | How `data/session.json` was cut down from the private raw recording |
 
 ## Run it on your own session
@@ -40,7 +39,7 @@ export ROBOFLOW_API_KEY=...   TENNIS_CLIP=/path/to/video.mov
 python -m coach.pose --core           # 1 · Workflow on 5 frames per swing (drop --core for all 31)
 python -m coach.checks                # 2 · features + faults
 python -m coach.tips                  # 3 · tips + drills
-python -m coach.view                  # 4 · results/coach_view.html (add ?demo=1 for the walkthrough)
+python -m coach.view                  # 4 · results/coach_view.html
 ```
 
 ## Results on the sample session

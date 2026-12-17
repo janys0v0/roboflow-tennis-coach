@@ -8,7 +8,6 @@ Run each step as a module from the repo root: `python -m coach.<step>`. Every st
 | 2 | `checks.py` | `predictions.jsonl`, `session.json`, `config/thresholds.json` | `results/swings.json` |
 | 3 | `tips.py` | `swings.json`, `config/drills.json` | `results/tips.json` |
 | 4 | `view.py` | all of the above, `templates/coach_view.html` | `results/coach_view.html` |
-| extra | `film.py` | video, `predictions.jsonl` | `results/video/*.mp4` (slow-motion fault reel) |
 
 ## Functions
 
@@ -37,5 +36,3 @@ Run each step as a module from the repo root: `python -m coach.<step>`. Every st
 **`view.py`**
 - `reel_pose()` returns the tracked keypoints for every reel frame.
 - `main()` injects the data into the page template.
-
-**`film.py`** crops on the player, slows to 0.5×, freezes at contact and rings the wrist. It is used for the video's cold open.

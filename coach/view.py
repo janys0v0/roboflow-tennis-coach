@@ -2,7 +2,6 @@
 
 Injects swings, tips, thresholds and per-frame player keypoints into templates/coach_view.html.
 Open results/coach_view.html in a browser; the reel loads its frames from results/frames/.
-Add ?demo=1 to the URL for the hands-free walkthrough used in the video.
 
 Input:  results/swings.json, results/tips.json, results/predictions.jsonl
 Output: results/coach_view.html

@@ -1,2 +1,2 @@
 numpy>=1.24
-opencv-python-headless>=4.8   # only for steps that read video (pose, film)
+opencv-python-headless>=4.8   # only for step 1 (reads the video)

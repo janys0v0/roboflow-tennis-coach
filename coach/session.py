@@ -17,7 +17,7 @@ class Session:
     clip_file: str                      # name of the phone video
 
     def clip_path(self) -> Path:
-        """The phone video, only needed by pose.py and film.py. Set TENNIS_CLIP to its path."""
+        """The phone video, only needed by pose.py. Set TENNIS_CLIP to its path."""
         p = os.environ.get("TENNIS_CLIP")
         if not p or not Path(p).exists():
             raise SystemExit(

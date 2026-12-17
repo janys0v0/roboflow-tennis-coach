@@ -28,7 +28,6 @@ button.on{border-color:var(--acc)}
 .drill{padding:12px;border:1px solid var(--line);border-radius:8px}.drill a{color:var(--acc)}
 .note{color:var(--dim);font-size:12px;margin-top:14px}
 #left{display:flex;flex-direction:column;overflow:hidden}#list{overflow:auto;flex:1;min-height:0}
-.hl{box-shadow:0 0 0 3px var(--acc);border-radius:8px;transition:box-shadow .3s}
 .count{border-radius:6px;padding:3px 6px!important}
 </style></head><body>
 <header><h1>Assistant coach</h1><span class="sub">Court 3 · Janys · replayed in real time from a 10/28 practice session</span></header>
@@ -99,27 +98,4 @@ document.getElementById('play').onclick=e=>{playing=!playing;e.target.textConten
 document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{speed=+b.dataset.sp;document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===b));});
 summary();list();select((D.swings.find(s=>(s.faults||[]).includes('late_contact'))||D.swings[0]).swing);requestAnimationFrame(loop);
 
-// ?demo=1 : hands-free walkthrough timed to script scene 4 (~70 s). Start screen recording, then reload.
-if(new URLSearchParams(location.search).has('demo')){
- const $=q=>document.querySelector(q), hl=(el,on=true)=>el&&el.classList.toggle('hl',on), clear=()=>document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
- const setSpeed=v=>{speed=v;document.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',+x.dataset.sp===v));};
- const go=n=>{select(n);document.querySelector(`.sw[data-s="${n}"]`).scrollIntoView({block:'center',behavior:'smooth'});};
- const late=D.swings.filter(s=>(s.faults||[]).includes('late_contact')).map(s=>s.swing);
- const legs=D.swings.filter(s=>(s.faults||[])[0]==='straight_legs').map(s=>s.swing);
- const steps=[
-  [0,   ()=>{playing=false;go(late[0]);f=0;draw();}],                       // still frame while intro is spoken
-  [3,   ()=>{hl($('#summary'));}],                                          // "This is the coach view"
-  [10,  ()=>{clear();}],
-  [14,  ()=>{hl($('.count[data-f="late_contact"]'));go(late[0]);setSpeed(0.25);playing=true;}], // "late contact ... 13 of 51"
-  [19,  ()=>{hl($('.stage canvas'));}],
-  [24,  ()=>{clear();hl($('.count[data-f="straight_legs"]'));go(legs[0]);}], // "most frequent fault: legs too straight, 33"
-  [30,  ()=>{clear();hl($('.stage canvas'));setSpeed(0.5);}],               // "fault reel: same mistake back to back"
-  [33,  ()=>go(legs[1])],[36,()=>go(legs[2])],[39,()=>go(legs[3])],
-  [42,  ()=>{clear();go(legs[0]);setSpeed(0.25);hl($('#detail .meas:nth-of-type(2)'));}], // knee bar in red
-  [47,  ()=>{clear();hl($('#detail .tip'));}],                              // "the cue is ..."
-  [53,  ()=>{clear();hl($('#detail .drill'));}],                            // "with shadow forehands with leg load"
-  [64,  ()=>clear()],
- ];
- for(const[t,fn]of steps)setTimeout(fn,t*1000);
-}
 </script></body></html>
